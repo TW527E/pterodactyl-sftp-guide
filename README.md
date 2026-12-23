@@ -84,7 +84,12 @@ Inside a panel checkout you can instead place this repository at `extensions/sft
 
 ## Releases
 
-Pushing a tag `v<version>` that matches the version in `extension.json` and `package.json` runs CI and publishes a GitHub release with the `.pteroext` attached.
+Set the same version in `extension.json` and `package.json`, then either:
+
+- open **Actions → CI → Run workflow** on `main`, which builds the package and publishes release `v<version>` with the `.pteroext` attached; or
+- push a tag `v<version>`, which does the same for that tag.
+
+Every push and pull request runs the typecheck, lint, tests, PHP syntax check, build and packaging; the package is kept as a workflow artifact for 14 days.
 
 ## Security notes
 

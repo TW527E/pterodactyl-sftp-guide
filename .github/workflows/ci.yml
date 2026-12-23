@@ -5,6 +5,8 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  # "Run workflow" on main builds the package and publishes the release for the version in extension.json.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,6 +24,8 @@ jobs:
     name: Typecheck, lint, test, build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,9 +44,12 @@ jobs:
           node-version: 22
 
       - name: Check versions
+        id: version
         env:
           TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
-        run: node scripts/check-version.mjs ${TAG:+"$TAG"}
+        run: |
+          node scripts/check-version.mjs ${TAG:+"$TAG"}
+          echo "version=$(node -p "require('./extension.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Install
         run: |
@@ -68,7 +75,7 @@ jobs:
 
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -84,5 +91,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" build/*.pteroext --verify-tag --title "$TAG" --generate-notes
+          TAG_PUSH: ${{ startsWith(github.ref, 'refs/tags/') }}
+          REF_NAME: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if [[ "$TAG_PUSH" == "true" ]]; then
+            gh release create "$REF_NAME" build/*.pteroext --verify-tag --title "$REF_NAME" --generate-notes
+          else
+            tag="v$VERSION"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists; bump the version in extension.json and package.json first." >&2
+              exit 1
+            fi
+            gh release create "$tag" build/*.pteroext --target "$GITHUB_SHA" --title "$tag" --generate-notes
+          fi
