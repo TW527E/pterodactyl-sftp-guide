@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Packages a built extension the way `php artisan p:extension:pack` does: extension.json, the
-# built dist/ (without source maps) and the PHP autoload directory, skipping dotfiles.
+# built dist/ (without source maps) and the PHP autoload directory, skipping dotfiles, plus LICENSE.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -26,7 +26,7 @@ out="$root/build/$id-$version.pteroext"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
-cp extension.json "$stage/"
+cp extension.json LICENSE "$stage/"
 for dir in dist src; do
     (cd "$dir" && find . -type f ! -path '*/.*' ! -name '*.map' -print0 | while IFS= read -r -d '' file; do
         mkdir -p "$stage/$dir/$(dirname "$file")"

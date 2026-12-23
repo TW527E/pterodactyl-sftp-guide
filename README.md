@@ -100,7 +100,7 @@ Every push and pull request runs the typecheck, lint, tests, PHP syntax check, b
 
 ## License
 
-No license has been chosen yet.
+[MIT](LICENSE). Release packages include the license file.
 
 ---
 
@@ -123,5 +123,7 @@ No license has been chosen yet.
 - **Custom script links**：每行一個，`節點名稱|macos 或 windows|https 連結`。只接受 https；Google 雲端硬碟的檔案連結會自動轉成直接下載，檔案要設成「知道連結的任何人」。
 - **Language**：自動（先看面板語言，再看瀏覽器語言）、English、繁體中文。
 - **Text** 分頁：卡片上每一段文字都有自己的欄位，例如「Text under the tunnel command」。空白就用內建文字；內容一律當純文字顯示，可用 `{node}`、`{host}`、`{port}`、`{username}`。
+
+**授權**：[MIT](LICENSE)。
 
 **從 0.1／0.2 升級**：0.3.0 換了設定格式，升級後要重新填節點對應，一行一個節點。

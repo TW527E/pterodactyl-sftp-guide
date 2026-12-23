@@ -3,6 +3,7 @@
     "private": true,
     "version": "0.3.0",
     "description": "Pterodactyl Panel 2.0 extension: SFTP details for nodes behind Cloudflare Access.",
+    "license": "MIT",
     "type": "module",
     "engines": {
         "node": ">=22.12"
