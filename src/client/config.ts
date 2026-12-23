@@ -13,7 +13,8 @@ export interface SftpGuideConfig {
 /** Builds the parsed settings from the raw frontend settings; every value falls back to a safe default. */
 export function buildConfig(raw: Readonly<Record<string, unknown>>): SftpGuideConfig {
     return {
-        nodes: parseNodes(raw.node_map),
+        // `nodes` is the 0.1/0.2 key; it is only read when the new setting is missing.
+        nodes: parseNodes(raw.node_map ?? raw.nodes),
         scriptMode: parseScriptMode(raw.script_mode),
         scriptUrls: parseScriptUrls(raw.script_urls),
         language: parseLanguage(raw.language),

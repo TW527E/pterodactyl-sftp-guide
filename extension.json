@@ -1,7 +1,7 @@
 {
     "id": "sftp-guide",
     "name": "SFTP Guide",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Replaces the SFTP Details card for nodes behind Cloudflare Access with the tunnel command, the local address and ready-made connection scripts.",
     "author": "TW527E",
     "icon": "folder-sync",
@@ -10,7 +10,7 @@
         "sdk": ">=2.0.0 <3.0",
         "php": "^8.3"
     },
-    "provider": "SftpGuide\\SftpGuideProvider",
+    "provider": "SftpGuide\\SettingsProvider",
     "autoload": {
         "SftpGuide\\": "src"
     },

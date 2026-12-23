@@ -1,7 +1,7 @@
 {
     "name": "pterodactyl-sftp-guide",
     "private": true,
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Pterodactyl Panel 2.0 extension: SFTP details for nodes behind Cloudflare Access.",
     "license": "MIT",
     "type": "module",

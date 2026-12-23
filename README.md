@@ -67,6 +67,10 @@ Every piece of text on the card has its own field, for example **Text under the 
 
 0.3.0 replaces the old settings (`nodes`, `show_scripts`) with the ones above. After upgrading, enter the node mapping again, one node per line.
 
+## Troubleshooting
+
+**The settings form still shows the old fields after an upgrade.** The panel replaces the extension's files, but if PHP's opcache is set not to check for changed files (`opcache.validate_timestamps=0`, common in production images), PHP keeps running the old code until it restarts. Restart the panel's PHP process or container, or set `opcache.validate_timestamps=1`.
+
 ## Build from source
 
 The SDK is not published to npm; it ships with the panel source. CI builds against the panel release set in `PANEL_REF` in `.github/workflows/ci.yml`.
@@ -127,3 +131,5 @@ Every push and pull request runs the typecheck, lint, tests, PHP syntax check, b
 **授權**：[MIT](LICENSE)。
 
 **從 0.1／0.2 升級**：0.3.0 換了設定格式，升級後要重新填節點對應，一行一個節點。
+
+**升級後設定還是舊欄位**：PHP 的 opcache 如果設成不檢查檔案變更（`opcache.validate_timestamps=0`），換了擴充檔案後 PHP 仍會跑舊程式，要重啟面板的 PHP（或容器），或把 `opcache.validate_timestamps` 設成 1。
